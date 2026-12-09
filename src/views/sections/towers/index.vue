@@ -4,12 +4,12 @@
       <el-switch v-model="form.isDefendMap" @change="onMapChanged" />
     </el-form-item>
     <el-row>
-      <el-col :span="12">
+      <el-col :xs="24" :sm="12">
         <el-form-item label="塔">
           <el-select-v2 v-model="form.towerId" :options="allTowerOptions" style="max-width: 150px" />
         </el-form-item>
       </el-col>
-      <el-col :span="12">
+      <el-col :xs="24" :sm="12">
         <el-form-item label="宝石">
           <el-select v-model="form.gemId" style="max-width: 200px">
             <el-option label="无" value=""></el-option>
@@ -19,17 +19,17 @@
       </el-col>
     </el-row>
     <el-row>
-      <el-col :span="8">
+      <el-col :xs="24" :sm="8">
         <el-form-item label="等级">
           <el-input-number v-model="form.level" :min="1" />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <el-col :xs="12" :sm="8">
         <el-form-item label="等级上限">
           <label>{{ tower.towerData.levelMax }}</label>
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <el-col :xs="12" :sm="8">
         <el-form-item label="升级经验">
           <label>{{ tower.buildValue(tower.level + 1) }}</label>
         </el-form-item>

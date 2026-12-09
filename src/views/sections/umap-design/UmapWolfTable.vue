@@ -1,44 +1,46 @@
 <template>
-  <table class="text-center markup-table">
-    <thead>
-      <th>狼</th>
-      <th>权重</th>
-      <th>概率</th>
-      <th>pop</th>
-    </thead>
-    <tbody>
-      <tr v-for="(m, i) in monsters" :key="i">
-        <td>
-          <el-select-v2
-            :key="m.index"
-            v-model="m.id"
-            :options="allNormalMonsterOptions"
-            filterable
-            clearable
-            size="small"
-            style="width: 200px"
-            @clear="monsters.removeAt(i)"
-          />
-        </td>
-        <td>
-          <el-input-number v-model="m.weight" :min="0" size="small" style="width: 100px" />
-        </td>
-        <td>{{ (m.weight / sumWeight).toFixed(3) }}</td>
-        <td>{{ monsterData[i].population }}</td>
-      </tr>
-      <tr>
-        <td>
-          <el-select-v2
-            v-model="monsterAdd"
-            :options="allNormalMonsterOptions"
-            filterable
-            size="small"
-            @change="handleAddMonster"
-          />
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="该地图的狼">
+    <table class="text-center markup-table w-full">
+      <thead>
+        <th>狼</th>
+        <th>权重</th>
+        <th>概率</th>
+        <th>pop</th>
+      </thead>
+      <tbody>
+        <tr v-for="(m, i) in monsters" :key="i">
+          <td>
+            <el-select-v2
+              :key="m.index"
+              v-model="m.id"
+              :options="allNormalMonsterOptions"
+              filterable
+              clearable
+              size="small"
+              style="width: 200px"
+              @clear="monsters.removeAt(i)"
+            />
+          </td>
+          <td>
+            <el-input-number v-model="m.weight" :min="0" size="small" style="width: 100px" />
+          </td>
+          <td>{{ (m.weight / sumWeight).toFixed(3) }}</td>
+          <td>{{ monsterData[i].population }}</td>
+        </tr>
+        <tr>
+          <td>
+            <el-select-v2
+              v-model="monsterAdd"
+              :options="allNormalMonsterOptions"
+              filterable
+              size="small"
+              @change="handleAddMonster"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <script setup lang="ts">

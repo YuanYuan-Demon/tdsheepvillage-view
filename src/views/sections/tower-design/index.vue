@@ -1,9 +1,9 @@
 <template>
-  <el-row :gutter="20">
-    <el-col :span="12">
+  <el-row :gutter="20" class="tower-design-panels">
+    <el-col :xs="24" :sm="12">
       <tower-data-form v-model="tower" />
     </el-col>
-    <el-col :span="12">
+    <el-col :xs="24" :sm="12">
       <tower-info :tower="tower" />
     </el-col>
   </el-row>
@@ -23,4 +23,8 @@ const tower = reactive(new Tower(null));
 tower.m_data = new TowerData(GlobalData.$_towerAtt_Obj.shaota);
 </script>
 
-<style lang="scss"></style>
+<style scoped>
+.tower-design-panels {
+  row-gap: 12px;
+}
+</style>

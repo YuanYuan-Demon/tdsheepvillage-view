@@ -1,10 +1,10 @@
 <template>
-  <el-container>
-    <el-header>
+  <el-container direction="vertical">
+    <el-header class="site-header">
       <app-header />
     </el-header>
 
-    <el-main>
+    <el-main class="site-main">
       <router-view v-slot="{ Component }">
         <!-- <transition name="fade-transform" mode="out-in"> -->
         <keep-alive>
@@ -27,4 +27,22 @@ const theme = computed(() => (isDark.value ? "dark" : "light"));
 provide(THEME_KEY, theme);
 </script>
 
-<style scoped></style>
+<style scoped>
+.site-header {
+  height: auto;
+}
+
+.site-main {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    padding: 0;
+  }
+
+  .site-main {
+    padding: 12px;
+  }
+}
+</style>

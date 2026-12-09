@@ -1,8 +1,20 @@
 <template>
-  <el-table-v2 :columns="columns" :data="data" :width="1200" :height="600" :estimated-row-height="40"> </el-table-v2>
+  <div ref="tableContainer" :style="{ maxWidth: `${tableWidth}px` }">
+    <el-table-v2
+      v-if="width > 0"
+      :columns="columns"
+      :data="data"
+      :width="width"
+      :height="600"
+      :estimated-row-height="40"
+      :fixed="width < tableWidth"
+      :scrollbar-always-on="width < tableWidth"
+    />
+  </div>
 </template>
 
 <script setup lang="tsx">
+import { useElementSize } from "@vueuse/core";
 import { ElTag } from "element-plus";
 import type { Column } from "element-plus";
 import * as _ from "lodash-es";
@@ -10,6 +22,10 @@ import type { UnwrapRef } from "vue";
 
 import { GlobalData } from "@/tdsheep/ado/GlobalData";
 import { tr } from "@/utils/translate";
+
+const tableWidth = 1200;
+const tableContainer = ref<HTMLElement>();
+const { width } = useElementSize(tableContainer);
 
 const ownersDict = computed(() =>
   _.groupBy(
@@ -69,5 +85,3 @@ const columns: Column[] = [
   },
 ];
 </script>
-
-<style scoped></style>

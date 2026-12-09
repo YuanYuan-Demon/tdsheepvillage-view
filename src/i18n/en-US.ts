@@ -1,6 +1,7 @@
 export default {
   page: {
     home: "Home",
+    home_short: "Home",
     notice: "Notice",
     section: "Tools",
     wiki: "Wiki",

@@ -17,36 +17,34 @@
         <label>下表为预留量</label>
         <el-button size="small" @click="resetReservation">重置</el-button>
       </div>
-      <table class="text-center markup-table">
-        <tbody>
-          <tr>
-            <td v-for="item in mapMonsterData" :key="item.id">{{ item.name }}</td>
-          </tr>
-          <tr>
-            <td v-for="(item, i) in mapMonsterData" :key="item.id">
-              <el-input-number v-model="form.reservation[i]" size="small" :min="0" style="width: 80px" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="预留量">
+        <table class="text-center markup-table">
+          <tbody>
+            <tr>
+              <td v-for="item in mapMonsterData" :key="item.id">{{ item.name }}</td>
+            </tr>
+            <tr>
+              <td v-for="(item, i) in mapMonsterData" :key="item.id">
+                <el-input-number v-model="form.reservation[i]" size="small" :min="0" style="width: 80px" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <div>
-        额外：<el-input
-          v-model="form.extra"
-          placeholder="多个请用半角逗号分隔"
-          :spellcheck="false"
-          style="width: calc(100% - 60px)"
-        />
+      <div class="wave-field">
+        <span>额外：</span>
+        <el-input v-model="form.extra" placeholder="多个请用半角逗号分隔" :spellcheck="false" />
       </div>
-      <div>
-        波：
-        <el-input v-model="form.resultRaw" style="width: calc(100% - 75px)" :spellcheck="false" />
-        <el-button :icon="DocumentCopy" @click="copyToClipboard(form.resultRaw)" />
+      <div class="wave-field">
+        <span>波：</span>
+        <el-input v-model="form.resultRaw" :spellcheck="false" />
+        <el-button :icon="DocumentCopy" aria-label="复制波 ID" @click="copyToClipboard(form.resultRaw)" />
       </div>
-      <div>
-        波：
-        <el-input v-model="form.result" style="width: calc(100% - 75px)" :spellcheck="false" />
-        <el-button :icon="DocumentCopy" @click="copyToClipboard(form.result)" />
+      <div class="wave-field">
+        <span>波：</span>
+        <el-input v-model="form.result" :spellcheck="false" />
+        <el-button :icon="DocumentCopy" aria-label="复制波名称" @click="copyToClipboard(form.result)" />
       </div>
 
       <WolfNumberChart :data="wolfNumber" :max="10" />
@@ -129,5 +127,20 @@ const onGenerateWave = () => {
   .el-button {
     padding: 6px;
   }
+}
+
+.wave-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wave-field > span {
+  flex: none;
+  width: 3em;
+}
+
+.wave-field .el-input {
+  min-width: 0;
 }
 </style>

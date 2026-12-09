@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-chart class="chart" :option="option" :style="{ width: `${width}px`, height: `${height}px` }" autoresize />
+    <v-chart :option="option" :style="{ width: '100%', maxWidth: `${width}px`, height: `${height}px` }" autoresize />
   </div>
 </template>
 

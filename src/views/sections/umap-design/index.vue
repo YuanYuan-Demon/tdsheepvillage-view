@@ -1,10 +1,10 @@
 <template>
   <el-row>
-    <el-col :md="16">
+    <el-col :span="24" :lg="16">
       <el-button @click="handleExport">导出</el-button>
       <UmapDataForm v-model:map-data="mapData" @export="handleExport" />
     </el-col>
-    <el-col :md="8" :sm="16">
+    <el-col :span="24" :lg="8">
       <el-tabs v-if="mapData" v-model="activeName" class="chart-area">
         <el-tab-pane label="狼分布" name="wolf">
           <wave-distrib-chart :map-data="mapData" />

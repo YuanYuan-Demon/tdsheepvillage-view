@@ -20,7 +20,7 @@
       {{ wolf.power }}
     </el-form-item>
   </el-form>
-  <div class="ml-8">
+  <div class="md:ml-8">
     <p>技能</p>
     <monster-skill-table v-model="wolf" />
   </div>

@@ -1,6 +1,19 @@
 <template>
   <div ref="rootRef">
     <el-container class="wiki">
+      <select
+        :value="activeDoc"
+        class="compact-navigation"
+        aria-label="百科章节"
+        @change="selectDoc(($event.target as HTMLSelectElement).value)"
+      >
+        <optgroup label="玩家机制百科">
+          <option v-for="doc in docs" :key="doc.key" :value="doc.key">{{ doc.label }}</option>
+        </optgroup>
+        <optgroup label="其他">
+          <option value="legacy">旧版百科（2021 笔记）</option>
+        </optgroup>
+      </select>
       <el-aside class="wiki-aside" width="230px">
         <el-menu :default-active="activeDoc" class="wiki-menu" @select="selectDoc">
           <el-menu-item-group title="玩家机制百科">
@@ -129,6 +142,7 @@ watch(
 }
 
 .wiki-main {
+  min-width: 0;
   padding: 0 0 0 20px;
 }
 
@@ -331,20 +345,26 @@ watch(
   color: #f85149;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .wiki {
     flex-direction: column;
   }
 
   .wiki-aside {
-    position: static;
-    width: 100%;
-    max-height: none;
+    display: none;
   }
 
   .wiki-main {
     width: 100%;
-    padding: 16px 0 0;
+    padding: 0;
+  }
+
+  .wiki-content :deep(h1) {
+    font-size: 23px;
+  }
+
+  .wiki-content :deep(.katex-display) {
+    overflow-x: auto;
   }
 }
 </style>

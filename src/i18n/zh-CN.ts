@@ -1,6 +1,7 @@
 export default {
   page: {
     home: "TDSheepView 保卫羊村小工具",
+    home_short: "首页",
     notice: "公告",
     section: "小工具",
     wiki: "百科",

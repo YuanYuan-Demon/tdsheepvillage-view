@@ -1,46 +1,48 @@
 <template>
-  <table class="text-center markup-table table-auto">
-    <thead>
-      <th>Boss</th>
-      <th>权重</th>
-      <th>概率</th>
-      <th>难度系数</th>
-    </thead>
-    <tbody>
-      <tr v-for="(m, i) in bosses" :key="i">
-        <td>
-          <el-select-v2
-            :key="m.index"
-            v-model="m.id"
-            :options="allBossMonsterOptions"
-            filterable
-            clearable
-            size="small"
-            style="width: 200px"
-            @clear="bosses.removeAt(i)"
-          />
-        </td>
-        <td>
-          <el-input-number v-model="m.weight" :min="0" size="small" style="width: 100px" />
-        </td>
-        <td>{{ (m.weight / sumWeight).toFixed(3) }}</td>
-        <td>
-          <DifficultySelect v-model="m.diff" style="width: 180px" />
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <el-select-v2
-            v-model="bossAdd"
-            :options="allBossMonsterOptions"
-            filterable
-            size="small"
-            @change="handleAddMonster"
-          />
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="随机 Boss">
+    <table class="text-center markup-table w-full">
+      <thead>
+        <th>Boss</th>
+        <th>权重</th>
+        <th>概率</th>
+        <th>难度系数</th>
+      </thead>
+      <tbody>
+        <tr v-for="(m, i) in bosses" :key="i">
+          <td>
+            <el-select-v2
+              :key="m.index"
+              v-model="m.id"
+              :options="allBossMonsterOptions"
+              filterable
+              clearable
+              size="small"
+              style="width: 200px"
+              @clear="bosses.removeAt(i)"
+            />
+          </td>
+          <td>
+            <el-input-number v-model="m.weight" :min="0" size="small" style="width: 100px" />
+          </td>
+          <td>{{ (m.weight / sumWeight).toFixed(3) }}</td>
+          <td>
+            <DifficultySelect v-model="m.diff" style="width: 180px" />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <el-select-v2
+              v-model="bossAdd"
+              :options="allBossMonsterOptions"
+              filterable
+              size="small"
+              @change="handleAddMonster"
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <script setup lang="ts">

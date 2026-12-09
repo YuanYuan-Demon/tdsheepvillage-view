@@ -13,9 +13,9 @@
     style="width: 100%; font-size: 80%"
     class="testbox"
   >
-    <el-table-column prop="index" label="index" sortable align="center" fixed width="70" />
-    <el-table-column prop="id" label="id" sortable align="center" fixed width="80" />
-    <el-table-column prop="name" label="name" sortable align="center" fixed width="80" />
+    <el-table-column prop="index" label="index" sortable align="center" :fixed="!isCompact" width="70" />
+    <el-table-column prop="id" label="id" sortable align="center" :fixed="!isCompact" width="80" />
+    <el-table-column prop="name" label="name" sortable align="center" :fixed="!isCompact" width="80" />
 
     <el-table-column prop="pass_score" label="scoreMax" sortable align="center" />
     <el-table-column label="hardnessFactor">
@@ -47,12 +47,14 @@
 </template>
 
 <script setup lang="ts">
+import { useMediaQuery } from "@vueuse/core";
 import * as _ from "lodash-es";
 
 import { GlobalData } from "@/tdsheep/ado/GlobalData";
 import type { MapId } from "@/tdsheep/ado/GlobalData";
 import { MonsterManager } from "@/tdsheep/command/unit";
 
+const isCompact = useMediaQuery("(max-width: 767px)");
 const allGameMaps = _.map(GlobalData.$_map_Obj, (t, k) => _.extend(t, { id: k }));
 
 const sortByNeedLevel = (a: { need_lev?: number }, b: { need_lev?: number }) => {

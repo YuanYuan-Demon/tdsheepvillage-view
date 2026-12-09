@@ -46,7 +46,8 @@ const option = computed<EChartsOption>(() => ({
 
 <style lang="scss" scoped>
 .chart {
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
   height: 150px;
 }
 </style>
